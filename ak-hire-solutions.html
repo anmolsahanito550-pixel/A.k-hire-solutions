@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.K Hire Solutions – Connecting Talent with Opportunity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --cream: #f5f2ec;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --mist: #e8e4dd;
+    --slate: #3a3a3a;
+    --white: #ffffff;
+    --accent: #1a3a5c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(245,242,236,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    transition: all .3s;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--ink); letter-spacing: .04em;
+  }
+  .logo span { color: var(--gold); }
+
+  nav ul { list-style: none; display: flex; gap: 2.4rem; }
+  nav ul a {
+    font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+    text-decoration: none; color: var(--slate);
+    position: relative; padding-bottom: 2px;
+    transition: color .25s;
+  }
+  nav ul a::after {
+    content: ''; position: absolute; left: 0; bottom: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width .3s;
+  }
+  nav ul a:hover { color: var(--gold); }
+  nav ul a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--ink); color: var(--cream) !important;
+    padding: .55rem 1.4rem; letter-spacing: .06em;
+    font-size: .8rem !important;
+    border: 1px solid var(--ink); transition: all .3s !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--ink) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative; z-index: 2;
+  }
+
+  .eyebrow {
+    font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.6rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+
+  .hero-left h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--ink); margin-bottom: 1.8rem;
+  }
+  .hero-left h1 em {
+    font-style: italic; color: var(--gold);
+    display: block;
+  }
+
+  .hero-left p {
+    font-size: 1rem; line-height: 1.8; color: var(--slate);
+    max-width: 440px; margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: var(--ink); color: var(--cream);
+    padding: .9rem 2rem; font-size: .85rem;
+    letter-spacing: .08em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid var(--ink);
+    transition: all .3s; font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: transparent; color: var(--ink);
+    padding: .9rem 2rem; font-size: .85rem;
+    letter-spacing: .08em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid var(--ink);
+    transition: all .3s; font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+  .hero-right {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    background: var(--ink); overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(26,58,92,0.3) 0%, transparent 50%);
+  }
+
+  .hero-graphic {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; gap: 1.2rem; padding: 3rem;
+    width: 100%;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 1.4rem 1.8rem;
+    display: flex; align-items: center; gap: 1.2rem;
+    animation: slideUp .7s ease both;
+  }
+  .stat-card:nth-child(1) { animation-delay: .1s; margin-right: 4rem; }
+  .stat-card:nth-child(2) { animation-delay: .25s; margin-left: 4rem; }
+  .stat-card:nth-child(3) { animation-delay: .4s; margin-right: 2rem; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stat-icon {
+    width: 44px; height: 44px;
+    border: 1px solid rgba(201,168,76,0.4);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 1.2rem; flex-shrink: 0;
+  }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--cream); font-weight: 600;
+    line-height: 1;
+  }
+  .stat-label { font-size: .75rem; color: rgba(245,242,236,0.5); letter-spacing: .06em; text-transform: uppercase; margin-top: .2rem; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 7rem 6rem; }
+
+  .section-tag {
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .7rem;
+  }
+  .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+    font-weight: 300; line-height: 1.15; color: var(--ink);
+    margin-bottom: 1.2rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-sub {
+    font-size: .95rem; line-height: 1.8; color: var(--slate);
+    font-weight: 300; max-width: 520px;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--white); }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    margin-top: 4rem;
+    border: 1px solid var(--mist);
+  }
+
+  .service-card {
+    padding: 2.8rem 2.4rem; border-right: 1px solid var(--mist);
+    position: relative; transition: background .3s;
+    cursor: default;
+  }
+  .service-card:last-child { border-right: none; }
+  .service-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--gold);
+    transition: width .4s;
+  }
+  .service-card:hover { background: var(--cream); }
+  .service-card:hover::after { width: 100%; }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; color: var(--mist); font-weight: 600;
+    line-height: 1; margin-bottom: 1.2rem;
+  }
+  .service-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--ink); margin-bottom: .8rem;
+  }
+  .service-card p { font-size: .88rem; line-height: 1.7; color: var(--slate); font-weight: 300; }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: var(--cream); }
+
+  .how-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    margin-top: 4rem;
+  }
+
+  .how-column h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 400;
+    color: var(--ink); margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--mist);
+  }
+
+  .step {
+    display: flex; gap: 1.2rem; margin-bottom: 2rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border: 1px solid var(--gold); color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+  }
+  .step-content h4 { font-size: .9rem; font-weight: 500; color: var(--ink); margin-bottom: .3rem; }
+  .step-content p { font-size: .83rem; line-height: 1.7; color: var(--slate); font-weight: 300; }
+
+  /* ── FORMS ── */
+  #apply, #employers { padding: 7rem 6rem; }
+  #apply { background: var(--ink); }
+  #employers { background: var(--accent); }
+
+  #apply .section-title, #apply .section-tag, #apply .section-sub,
+  #employers .section-title, #employers .section-tag, #employers .section-sub {
+    color: var(--cream);
+  }
+  #apply .section-title em, #employers .section-title em { color: var(--gold); }
+  #apply .section-tag::before, #employers .section-tag::before { background: var(--gold); }
+  #apply .section-sub, #employers .section-sub { color: rgba(245,242,236,0.7); }
+
+  .form-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    margin-top: 4rem; align-items: start;
+  }
+
+  .form-info { }
+  .form-info .highlight {
+    display: flex; gap: .8rem; align-items: flex-start;
+    margin-top: 2.5rem;
+  }
+  .form-info .highlight-icon {
+    color: var(--gold); font-size: 1.1rem; margin-top: .1rem; flex-shrink: 0;
+  }
+  .form-info .highlight h4 { font-size: .9rem; font-weight: 500; color: var(--cream); margin-bottom: .2rem; }
+  .form-info .highlight p { font-size: .82rem; line-height: 1.6; color: rgba(245,242,236,0.6); font-weight: 300; }
+
+  .form-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2.4rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.2rem; }
+
+  .form-group label {
+    display: block; font-size: .75rem; letter-spacing: .1em;
+    text-transform: uppercase; color: rgba(245,242,236,0.5);
+    margin-bottom: .5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--cream);
+    padding: .75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .88rem; font-weight: 300;
+    outline: none;
+    transition: border-color .3s;
+    appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(245,242,236,0.25); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--ink); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .upload-label {
+    display: flex; align-items: center; justify-content: center;
+    gap: .6rem;
+    border: 1px dashed rgba(201,168,76,0.35);
+    padding: 1.2rem; cursor: pointer;
+    color: rgba(245,242,236,0.4); font-size: .83rem;
+    letter-spacing: .05em; text-transform: uppercase;
+    transition: all .3s;
+  }
+  .upload-label:hover { border-color: var(--gold); color: var(--gold); }
+  #resume-upload, #jd-upload { display: none; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--gold); color: var(--ink);
+    border: none; padding: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .85rem; font-weight: 500;
+    letter-spacing: .1em; text-transform: uppercase;
+    cursor: pointer; margin-top: .5rem;
+    transition: background .3s;
+  }
+  .submit-btn:hover { background: var(--gold-light); }
+
+  .success-msg {
+    display: none; text-align: center; padding: 2rem;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+  }
+
+  /* ── CONTACT STRIP ── */
+  #contact {
+    background: var(--cream); padding: 4rem 6rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; border-top: 1px solid var(--mist);
+    flex-wrap: wrap;
+  }
+  #contact h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem; font-weight: 300;
+  }
+  #contact h2 em { font-style: italic; color: var(--gold); }
+
+  .contact-details { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+  .contact-item { display: flex; align-items: center; gap: .6rem; font-size: .88rem; color: var(--slate); }
+  .contact-item span { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(245,242,236,0.4);
+    text-align: center; padding: 1.8rem;
+    font-size: .78rem; letter-spacing: .06em;
+  }
+  footer strong { color: var(--gold); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 60px; height: 1px; background: var(--gold); margin: 1.8rem 0;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 5rem 1.5rem 3rem; }
+    .hero-right { display: none; }
+    .services-grid { grid-template-columns: 1fr; border: none; }
+    .service-card { border-right: none; border-bottom: 1px solid var(--mist); }
+    .how-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .form-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    #apply, #employers { padding: 5rem 1.5rem; }
+    #contact { flex-direction: column; align-items: flex-start; padding: 3rem 1.5rem; }
+    .contact-details { flex-direction: column; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">A.<span>K</span> Hire Solutions</div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#apply">For Job Seekers</a></li>
+    <li><a href="#employers">For Employers</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Recruitment &amp; Consultancy</div>
+    <h1>
+      Where Talent Meets
+      <em>Opportunity.</em>
+    </h1>
+    <p>A.K Hire Solutions bridges exceptional candidates with forward-thinking organisations — with precision, care, and deep industry understanding.</p>
+    <div class="hero-actions">
+      <a href="#apply" class="btn-primary">Find a Job →</a>
+      <a href="#employers" class="btn-outline">Hire Talent</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-graphic">
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div>
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Commitment to Placement</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🤝</div>
+        <div>
+          <div class="stat-number">Tailored</div>
+          <div class="stat-label">Candidate Matching</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div>
+          <div class="stat-number">Fast</div>
+          <div class="stat-label">Turnaround &amp; Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="fade-up">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">A Full Suite of <em>Hiring Solutions</em></h2>
+    <p class="section-sub">Whether you are seeking your next career move or building a world-class team, we are your trusted partner at every step.</p>
+  </div>
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">🔍</div>
+      <h3>Talent Acquisition</h3>
+      <p>We source, screen, and shortlist the right candidates for your open roles — saving your team time while elevating the quality of every hire.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">🧭</div>
+      <h3>Career Consulting</h3>
+      <p>From resume guidance to interview preparation, we help job seekers present their best selves and land roles they genuinely love.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">🏢</div>
+      <h3>Employer Partnerships</h3>
+      <p>We work closely with businesses to understand their culture and growth needs, building lasting partnerships that go beyond a single placement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="fade-up">
+    <div class="section-tag">The Process</div>
+    <h2 class="section-title">Simple, <em>Transparent</em> Steps</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="how-grid fade-up">
+    <div class="how-column">
+      <h3>👤 For Job Seekers</h3>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Submit Your Application</h4>
+          <p>Fill out our simple form below and upload your CV. It takes under 3 minutes.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>We Review Your Profile</h4>
+          <p>Our consultants carefully review your background and career aspirations within 48 hours.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Get Matched &amp; Placed</h4>
+          <p>We connect you with relevant opportunities and support you through interviews to offer.</p>
+        </div>
+      </div>
+    </div>
+    <div class="how-column">
+      <h3>🏢 For Employers</h3>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Share Your Requirements</h4>
+          <p>Tell us about your open role, team culture, and the kind of candidate you need.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>We Source &amp; Screen</h4>
+          <p>Our team actively headhunts and vets candidates from our network and beyond.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Receive Top Profiles</h4>
+          <p>You receive a curated shortlist of the most suitable candidates — ready to interview.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY (JOB SEEKERS) -->
+<section id="apply">
+  <div class="fade-up">
+    <div class="section-tag">Job Seekers</div>
+    <h2 class="section-title">Ready to Find Your <em>Next Role?</em></h2>
+    <p class="section-sub">Share your details and let us do the hard work. We'll be in touch within 48 hours.</p>
+  </div>
+  <div class="form-layout fade-up">
+    <div class="form-info">
+      <div class="divider"></div>
+      <div class="highlight">
+        <div class="highlight-icon">✦</div>
+        <div>
+          <h4>Confidential &amp; Secure</h4>
+          <p>Your information is handled with complete discretion and never shared without your consent.</p>
+        </div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-icon">✦</div>
+        <div>
+          <h4>No Cost to Candidates</h4>
+          <p>Our placement service is completely free for job seekers. We are paid by the employers we partner with.</p>
+        </div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-icon">✦</div>
+        <div>
+          <h4>Personalised Support</h4>
+          <p>You'll work directly with a dedicated consultant who understands your goals and industry.</p>
+        </div>
+      </div>
+    </div>
+    <div class="form-box">
+      <form id="apply-form">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Arjun" required></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Kumar" required></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@email.com" required></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"></div>
+        <div class="form-group">
+          <label>Current Job Title</label>
+          <input type="text" placeholder="e.g. Marketing Manager">
+        </div>
+        <div class="form-group">
+          <label>Industry / Domain</label>
+          <select>
+            <option value="">Select your field…</option>
+            <option>Information Technology</option>
+            <option>Finance &amp; Banking</option>
+            <option>Marketing &amp; Sales</option>
+            <option>Human Resources</option>
+            <option>Engineering</option>
+            <option>Healthcare</option>
+            <option>Operations</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Upload Resume / CV</label>
+          <label class="upload-label" for="resume-upload">
+            📎 &nbsp;Click to upload PDF or DOCX
+          </label>
+          <input type="file" id="resume-upload" accept=".pdf,.doc,.docx">
+        </div>
+        <div class="form-group">
+          <label>Brief Note (optional)</label>
+          <textarea placeholder="Tell us about your career goals or any specifics…"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit Application →</button>
+      </form>
+      <div class="success-msg" id="apply-success">
+        ✦ &nbsp;Thank you! We'll be in touch within 48 hours.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMPLOYERS -->
+<section id="employers">
+  <div class="fade-up">
+    <div class="section-tag">For Employers</div>
+    <h2 class="section-title">List a Role & <em>Find the Best.</em></h2>
+    <p class="section-sub">Partner with us to fill your vacancies faster with candidates who genuinely fit your team.</p>
+  </div>
+  <div class="form-layout fade-up">
+    <div class="form-info">
+      <div class="divider"></div>
+      <div class="highlight">
+        <div class="highlight-icon">✦</div>
+        <div>
+          <h4>Curated Shortlists</h4>
+          <p>Receive only pre-screened, relevant profiles — no sifting through hundreds of irrelevant CVs.</p>
+        </div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-icon">✦</div>
+        <div>
+          <h4>Fast Turnaround</h4>
+          <p>We aim to deliver an initial shortlist within 5–7 working days of receiving your brief.</p>
+        </div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-icon">✦</div>
+        <div>
+          <h4>End-to-End Support</h4>
+          <p>From job listing to offer negotiation, we manage the full recruitment cycle on your behalf.</p>
+        </div>
+      </div>
+    </div>
+    <div class="form-box">
+      <form id="employer-form">
+        <div class="form-group"><label>Company Name</label><input type="text" placeholder="Your Company Ltd." required></div>
+        <div class="form-row">
+          <div class="form-group"><label>Contact Person</label><input type="text" placeholder="Full Name" required></div>
+          <div class="form-group"><label>Designation</label><input type="text" placeholder="HR Manager"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="hr@company.com" required></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"></div>
+        <div class="form-group">
+          <label>Role to be Filled</label>
+          <input type="text" placeholder="e.g. Senior Software Engineer">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Employment Type</label>
+            <select>
+              <option>Full-Time</option>
+              <option>Part-Time</option>
+              <option>Contract</option>
+              <option>Internship</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Experience Level</label>
+            <select>
+              <option>0–2 Years</option>
+              <option>2–5 Years</option>
+              <option>5–10 Years</option>
+              <option>Senior / Leadership</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Upload Job Description (optional)</label>
+          <label class="upload-label" for="jd-upload">
+            📎 &nbsp;Click to upload PDF or DOCX
+          </label>
+          <input type="file" id="jd-upload" accept=".pdf,.doc,.docx">
+        </div>
+        <div class="form-group">
+          <label>Additional Details</label>
+          <textarea placeholder="Location, budget range, urgency, team context…"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Requirement →</button>
+      </form>
+      <div class="success-msg" id="employer-success">
+        ✦ &nbsp;Received! Our team will reach out within 24 hours.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Let's talk. <em>We're here.</em></h2>
+  <div class="contact-details">
+    <div class="contact-item"><span>✉</span> contact@akhiresolutions.com</div>
+    <div class="contact-item"><span>📞</span> +91 98765 43210</div>
+    <div class="contact-item"><span>📍</span> New Delhi, India</div>
+    <div class="contact-item"><span>🕐</span> Mon–Sat, 9 AM – 7 PM</div>
+  </div>
+</section>
+
+<footer>
+  © 2025 <strong>A.K Hire Solutions</strong> &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; Recruitment &amp; Consultancy
+</footer>
+
+<script>
+  // Scroll fade
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // File upload label update
+  document.getElementById('resume-upload').addEventListener('change', function () {
+    const lbl = this.previousElementSibling;
+    lbl.textContent = this.files[0] ? '✔ ' + this.files[0].name : '📎  Click to upload PDF or DOCX';
+  });
+  document.getElementById('jd-upload').addEventListener('change', function () {
+    const lbl = this.previousElementSibling;
+    lbl.textContent = this.files[0] ? '✔ ' + this.files[0].name : '📎  Click to upload PDF or DOCX';
+  });
+
+  // Form submissions
+  document.getElementById('apply-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('apply-success').style.display = 'block';
+  });
+  document.getElementById('employer-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('employer-success').style.display = 'block';
+  });
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 50 ? '0 2px 30px rgba(0,0,0,0.08)' : 'none';
+  });
+</script>
+</body>
+</html>
